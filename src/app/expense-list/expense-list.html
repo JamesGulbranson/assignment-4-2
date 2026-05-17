@@ -1,0 +1,16 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>My Expenses</h3>
+  </div>
+
+  @if (expenseService.expenses().length === 0) {
+    <div class="alert alert-info">No expenses recorded yet.</div>
+  } @else {
+    @for (item of expenseService.expenses(); track item.id) {
+      <app-expense-item 
+        [expense]="item" 
+        (delete)="onDelete($event)">
+      </app-expense-item>
+    }
+  }
+</div>

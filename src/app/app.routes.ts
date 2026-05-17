@@ -1,3 +1,13 @@
 import { Routes } from '@angular/router';
+import { DashboardComponent } from './dashboard-component/dashboard-component';
+import { AddExpense } from './add-expense/add-expense';
+import { ExpenseList } from './expense-list/expense-list';
+import { EditExpense } from './edit-expense/edit-expense';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+    { path: 'dashboard', component: DashboardComponent },
+    { path: 'add', component: AddExpense},
+    { path: 'expenses', component: ExpenseList},
+    { path: 'edit/:id', component: EditExpense}
+];
